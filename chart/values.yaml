@@ -14,7 +14,7 @@ nodeSelector: {}
 # Every nodeexporter exposes around 1230 unique metrics, so when targetsCount
 # is set to 1000, then the benchmark generates around 1230*1000=1.23M active time series.
 # See also writeReplicas and writeURLReplicas options.
-targetsCount: 1000
+targetsCount: 2
 
 # scrapeInterval defines how frequently to scrape nodeexporter targets.
 # This option allows to configure data ingestion rate per every remoteStorages.
@@ -62,7 +62,7 @@ writeReplicas: 1
 
 # writeReplicaMem is the memory limit per each pod writer.
 # See writeReplicas option.
-writeReplicaMem: "4Gi"
+writeReplicaMem: "2Gi"
 
 # writeReplicaCPU is the CPU limit per each pod writer.
 # See writeReplicas option.
@@ -84,7 +84,8 @@ remoteStorages:
     # It is possible to send data to multiple remote endpoints by specifying
     # multiple writeURL entries split by ",", e.g.:
     # writeURL: "http://<vminsert-cluster-1>:8480/insert/0/prometheus/api/v1/write,http://<vminsert-cluster-2>:8480/insert/0/prometheus/api/v1/write"
-    writeURL: ""
+    #writeURL: "http://my-bench-prometheus-benchmark-vmsingle.vm-benchmark.svc.cluster.local:8428/api/v1/write"
+    writeURL: "http://host.docker.internal:9091/api/v1/write"
     # writeURLReplicas is an optional number of writeURL replicas to send data to.
     # A unique `url_replica` label is added to every writeURL replica via `extra_label` query arg
     # in order to generate unique time series.
@@ -98,7 +99,7 @@ remoteStorages:
     # For example, the following urls may be used for testing query performance:
     # - http://<victoriametrics-addr>:8428/ for single-node VictoriaMetrics
     # - http://<vmselect-addr>:8481/select/0/prometheus/ for cluster VictoriaMetrics
-    readURL: ""
+    #readURL: "http://my-bench-prometheus-benchmark-vmsingle.vm-benchmark.svc.cluster.local:8428/"
     # writeBearerToken is an optional bearer token to use when writing data to writeURL.
     writeBearerToken: ""
     # readBearerToken is an optional bearer token to use when querying data from readURL.
